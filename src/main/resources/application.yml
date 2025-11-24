@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: github-scoring-service
+  cache:
+    type: caffeine
+    cache-names:
+      - github-repos
+    caffeine:
+      spec: initialCapacity=50,maximumSize=500,expireAfterWrite=10m
+  cloud:
+    openfeign:
+      httpclient:
+        hc5:
+          enabled: true  # Enables Apache HttpClient 5
+        # Connection Pooling Settings
+        max-connections: 200
+        max-connections-per-route: 50
+
+# External Client Config
+github:
+  api:
+    url: https://api.github.com
+    version: 2022-11-28
